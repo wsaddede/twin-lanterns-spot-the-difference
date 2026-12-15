@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twin Lanterns — Spot the Difference</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cellipse cx='50' cy='50' rx='34' ry='42' fill='%23ff8a5c'/%3E%3Crect x='36' y='2' width='28' height='10' fill='%238a5a1e'/%3E%3Crect x='36' y='88' width='28' height='10' fill='%238a5a1e'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div id="brand"><span id="brand-lanterns">🏮🏮</span> Twin Lanterns <small>spot the difference</small></div>
+    <div id="hud">
+      <div class="hud-chip" id="hud-level">Level 1 · Harbor Dawn</div>
+      <div class="hud-chip big" id="hud-remaining">7 left</div>
+      <div class="hud-chip" id="hud-found">Found 0/7</div>
+      <div class="hud-chip" id="hud-time">⏱ 0:00</div>
+      <div class="hud-chip" id="hud-score">Score 0</div>
+      <div class="hud-chip" id="hud-combo">Combo ×1</div>
+    </div>
+    <nav id="actions">
+      <button id="btn-hint" title="Hint (H)">💡 Hint <span id="hint-count">3</span></button>
+      <button id="btn-pause" title="Pause (P)">⏸ Pause</button>
+      <button id="btn-restart" title="Restart (R)">↻ Restart</button>
+      <button id="btn-levels" title="Level select (L)">🗺 Levels</button>
+      <button id="btn-sound" title="Sound on/off (M)">🔊</button>
+    </nav>
+  </header>
+  <div id="progress-wrap"><div id="progress-bar"></div></div>
+  <main id="stage">
+    <figure class="panel" id="panel-left">
+      <canvas id="canvas-left" width="560" height="420"></canvas>
+      <figcaption>Original</figcaption>
+    </figure>
+    <div id="divider"><span id="divider-badge">7<br>left</span></div>
+    <figure class="panel" id="panel-right">
+      <canvas id="canvas-right" width="560" height="420"></canvas>
+      <figcaption>Twin — click a difference on either picture</figcaption>
+    </figure>
+    <div id="overlay" class="hidden"></div>
+  </main>
+  <footer id="statusbar">
+    <span id="status-msg">Click a spot that differs between the two pictures.</span>
+    <span id="status-keys">H hint · P pause · R restart · L levels · M mute · 1–8 jump to level</span>
+  </footer>
+</div>
+<script src="src/audio.js"></script>
+<script src="src/scenes.js"></script>
+<script src="src/main.js"></script>
+</body>
+</html>
